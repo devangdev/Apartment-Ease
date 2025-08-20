@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Facility Service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="left-section">
+        Join Facility Service
+    </div>
+
+    <div class="right-section">
+        <div class="login-form">
+            <h2>Create Account</h2>
+            <form method="POST" action="/signup">
+
+                <label for="role">Select Role:</label>
+                <select id="role" name="role" required onchange="toggleFields()">
+                    <option value="">--Select--</option>
+                    <option value="resident">Resident</option>
+                    <option value="admin">Admin</option>
+                    <option value="staff">Worker</option>
+                </select>
+
+                <div id="adminSecretField" style="display: none;">
+                    <label for="admin_secret">Admin Secret Code:</label>
+                    <input type="text" name="admin_secret" placeholder="Enter Admin Secret">
+                </div>
+
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <div id="jobTypeField" style="display: none;">
+                    <label>Job Type:</label>
+                    <select name="job_type">
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrician">Electrician</option>
+                        <option value="household">Household</option>
+                    </select>
+                </div>
+
+                <div id="flatField" style="display: none;">
+                    <label>Flat Number(s):</label>
+                    <input type="text" name="flat_number" placeholder="e.g., 101">
+                </div>
+
+                <button type="submit">Sign Up</button>
+            </form>
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+  function toggleFields() {
+      const role = document.getElementById('role').value;
+      document.getElementById('adminSecretField').style.display = (role === 'admin') ? 'block' : 'none';
+      document.getElementById('jobTypeField').style.display = (role === 'staff') ? 'block' : 'none';
+      document.getElementById('flatField').style.display = (role === 'resident') ? 'block' : 'none';
+  }
+
+  window.onload = toggleFields;
+</script>
+
+</body>
+</html>

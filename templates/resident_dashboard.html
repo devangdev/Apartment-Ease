@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="resident-header">
+            <h1>Facility Service App</h1>
+            <div class="profile-section">
+                <img src="{{ url_for('static', filename='images/profile.png') }}" alt="Profile" class="profile-icon" onclick="toggleDropdown()" />
+                <span class="welcome-text">Welcome, User</span>
+                <div id="profileDropdown" class="dropdown">
+                    <a href="/">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Buttons -->
+        <div class="dashboard-buttons">
+            <a href="/community_info" class="styled-button">Community Info</a>
+            <a href="/helpdesk" class="styled-button">Help Desk</a>
+        </div>
+
+        <!-- Announcements -->
+        <section class="announcements">
+            <h2>Announcements</h2>
+            <div class="announcement-grid">
+                <div class="announcement">
+                    <p>Water supply will be cut off tomorrow from 10 AM - 4 PM.</p>
+                    <span class="timestamp">Posted on: March 25, 2025, 10:00 AM</span>
+                </div>
+                <div class="announcement">
+                    <p>Community meeting on Sunday at 5 PM.</p>
+                    <span class="timestamp">Posted on: March 24, 2025, 5:30 PM</span>
+                </div>
+                <div class="announcement">
+                    <p>Security patrol timings have been updated.</p>
+                    <span class="timestamp">Posted on: March 23, 2025, 8:00 AM</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const menu = document.getElementById("profileDropdown");
+            menu.classList.toggle("show");
+        }
+
+        window.addEventListener("click", function (e) {
+            const dropdown = document.getElementById("profileDropdown");
+            const profileIcon = document.querySelector(".profile-icon");
+
+            if (!dropdown.contains(e.target) && !profileIcon.contains(e.target)) {
+                dropdown.classList.remove("show");
+            }
+        });
+    </script>
+
+</body>
+</html>

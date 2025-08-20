@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Worker Info</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      color: #004080;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    select {
+      padding: 6px 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .btn {
+      padding: 6px 14px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Worker Information</h1>
+
+  <form method="get" action="/workers">
+    <label for="job_type">Filter by Job Type:</label>
+    <select name="job_type" id="job_type">
+      <option value="all">All</option>
+      <option value="plumbing">Plumbing</option>
+      <option value="electrician">Electrician</option>
+      <option value="household">Household</option>
+    </select>
+    <button class="btn" type="submit">Filter</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Job Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for worker in workers %}
+        <tr>
+          <td>{{ worker.name }}</td>
+          <td>{{ worker.email }}</td>
+          <td>{{ worker.job_type.capitalize() }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</body>
+</html>

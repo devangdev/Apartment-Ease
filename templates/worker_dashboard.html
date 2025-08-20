@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Worker Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      padding: 20px;
+    }
+
+    .dashboard-title {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 300px;
+    }
+
+    .card h3 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin: 5px 0;
+    }
+
+    .card form {
+      margin-top: 15px;
+    }
+
+    .card button {
+      padding: 8px 12px;
+      border: none;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .card button:hover {
+      background-color: #0056b3;
+    }
+
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .status-assigned {
+      background-color: #ffc107;
+      color: #212529;
+    }
+
+    .status-in-progress {
+      background-color: #17a2b8;
+      color: white;
+    }
+
+    .status-completed {
+      background-color: #28a745;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="dashboard-title">Worker Dashboard</h1>
+  {% if request.is_urgent %}
+      <span style="color: red; font-size: 20px;">●</span>
+    {% endif %}
+  <div class="card-container">
+    {% for request, resident in requests %}
+    <div class="card">
+      <h3>{{ request.issue }}</h3>
+      <p><strong>Resident:</strong> {{ resident.name }}</p>
+      <p><strong>Flat:</strong> 
+        {% if resident.flats %}
+          {{ resident.flats[0].flat_number }}
+        {% else %}
+          N/A
+        {% endif %}
+      </p>
+      
+      <p><strong>Job Type:</strong> {{ request.job_type }}</p>
+      <p><strong>Status:</strong>
+        <span class="status-badge status-{{ request.status.lower().replace(' ', '-') }}">
+          {{ request.status }}
+        </span>
+      </p>
+
+      <form method="POST">
+        <input type="hidden" name="request_id" value="{{ request.id }}">
+
+        {% if request.status.lower() == 'assigned' %}
+          <button type="submit" name="action" value="accept">Mark In Progress</button>
+        {% elif request.status.lower() == 'in progress' %}
+          <button type="submit" name="action" value="complete">Mark as Completed</button>
+        {% else %}
+          <p style="color: gray;">No actions available</p>
+        {% endif %}
+
+      </form>
+      
+
+    </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      background-color: #f7f9fc;
+    }
+
+    .sidebar {
+      background-color: #2196F3;
+      color: white;
+      width: 250px;
+      padding: 30px 20px;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .sidebar h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .styled-button {
+      background-color: #004080;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .styled-button:hover {
+      background-color: #0055cc;
+    }
+
+    .request-card {
+      background: white;
+      padding: 20px;
+      border-left: 5px solid #007BFF;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .assign-form {
+      margin-top: 15px;
+    }
+
+    select, button {
+      padding: 8px 12px;
+      margin-right: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h1>Admin Dashboard</h1>
+  <p>Welcome, {{ admin.name }}</p>
+</div>
+{% if request.is_urgent %}
+  <span style="color: red; font-size: 20px;">●</span>
+{% endif %}
+
+<div class="main-content">
+  <div class="header">
+    <h2>Pending Requests</h2>
+    <div class="buttons">
+      <a href="/workers" class="styled-button">Worker Info</a>
+      <a href="/request_history" class="styled-button">Requests History</a>
+    </div>
+  </div>
+
+  {% for req in pending_requests %}
+    {% set job_type = req.job_type %}
+    <div class="request-card">
+      <p><strong>Issue:</strong> {{ req.issue }}</p>
+      <p><strong>Job Type:</strong> {{ req.job_type }}</p>
+      <form class="assign-form" method="POST" action="{{ url_for('assign_worker', req_id=req.id) }}">
+        <select name="worker_id" required>
+          <option value="">Select a worker</option>
+          {% for worker in workers[job_type] %}
+            <option value="{{ worker.id }}">{{ worker.name }} ({{ worker.job_type }})</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Assign</button>
+      </form>
+    </div>
+  {% endfor %}
+
+</div>
+
+</body>
+</html>
